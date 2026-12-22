@@ -115,10 +115,11 @@ export function PalaceBackdrop({ prefersReducedMotion }: PalaceBackdropProps) {
         ref={threeLayerRef}
         className="absolute inset-0 origin-center will-change-transform"
       >
-        <HeroCanvas prefersReducedMotion={prefersReducedMotion} />
+        {!prefersReducedMotion && <HeroCanvas prefersReducedMotion={false} />}
       </div>
 
       <div className="paper-grain absolute inset-0" />
     </div>
   );
 }
+

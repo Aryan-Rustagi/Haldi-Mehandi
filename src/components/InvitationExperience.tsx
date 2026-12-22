@@ -2,6 +2,7 @@
 
 import { useCallback, useState } from "react";
 import { Envelope, Farewell, Petals } from "./Stationery";
+import { useMobileLayout } from "@/hooks/useMobileLayout";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useInvitationAudio } from "@/hooks/useInvitationAudio";
 import { useLenisGsap } from "@/hooks/useLenisGsap";
@@ -18,10 +19,11 @@ interface InvitationExperienceProps {
 
 export function InvitationExperience({ audioSrc }: InvitationExperienceProps) {
   const prefersReducedMotion = useReducedMotion();
+  const mobile = useMobileLayout();
   const [phase, setPhase] = useState<"sealed" | "opening" | "open">("sealed");
   const { audioRef, isMuted, startMusic, toggleMute } = useInvitationAudio();
   const { scrollToSection } = useLenisGsap({
-    enabled: phase === "open",
+    enabled: phase === "open" && !mobile,
     prefersReducedMotion,
   });
 
@@ -39,7 +41,7 @@ export function InvitationExperience({ audioSrc }: InvitationExperienceProps) {
 
       <Petals />
       <Envelope phase={phase} onOpen={openInvitation} onFinish={finish}>
-        <PalaceBackdrop prefersReducedMotion={phase !== "open" || prefersReducedMotion} />
+        <PalaceBackdrop prefersReducedMotion={phase !== "open" || mobile || prefersReducedMotion} />
 
         {phase === "open" && (
           <NavigationChrome
@@ -52,18 +54,18 @@ export function InvitationExperience({ audioSrc }: InvitationExperienceProps) {
 
         <main className="relative z-10">
           <HeroSection
-            active={phase === "open"}
+            active={phase === "open" && !mobile}
             prefersReducedMotion={prefersReducedMotion}
             onExploreClick={() => scrollToSection("celebrations")}
           />
 
           {phase === "open" && (
             <>
-              <GoldHairlineDivider prefersReducedMotion={prefersReducedMotion} />
+              <GoldHairlineDivider prefersReducedMotion={mobile || prefersReducedMotion} />
 
               <CelebrationsSection prefersReducedMotion={prefersReducedMotion} />
 
-              <GoldHairlineDivider prefersReducedMotion={prefersReducedMotion} />
+              <GoldHairlineDivider prefersReducedMotion={mobile || prefersReducedMotion} />
 
               <CountdownSection prefersReducedMotion={prefersReducedMotion} />
               <Farewell />
@@ -74,5 +76,6 @@ export function InvitationExperience({ audioSrc }: InvitationExperienceProps) {
     </div>
   );
 }
+
 
 

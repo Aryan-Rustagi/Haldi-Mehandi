@@ -5,7 +5,7 @@ import React, { useLayoutEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { EVENT_CONFIG } from "@/constants/event";
+import { CELEBRATION_EVENTS, EVENT_CONFIG } from "@/constants/event";
 import {
   HaldiMandala,
   IndianLotusOrnament,
@@ -110,6 +110,10 @@ export function HeroSection({
           <div>
             <IndianLotusOrnament className="h-9 w-40 text-gold" />
           </div>
+          <p className="invitation-host">
+            <strong>{EVENT_CONFIG.familyLine}</strong>
+            <span>warmly invites you to the</span>
+          </p>
           <h1 className="occasion-title" aria-label={EVENT_CONFIG.occasion}>
             <span>{haldi}</span>
             <span className="occasion-join">
@@ -119,23 +123,12 @@ export function HeroSection({
             </span>
             <span>{mehendi}</span>
           </h1>
-          <p
-            className="mt-2 max-w-[270px] font-serif text-[1.2rem] italic leading-snug font-semibold text-ink-soft sm:max-w-sm"
-          >
-            {EVENT_CONFIG.familyLine}
-          </p>
+          <p className="invitation-bridge">ceremonies of</p>
         </div>
 
-        {/* Centerpiece Name: Saakshi (burnished gold) and Rustagi */}
-        <h2 className="relative z-10 mt-4 mb-4 flex w-full max-w-full flex-col items-center font-serif leading-[1.0] font-bold text-ink">
-          <span
-            className="gold-foil-text block pb-1.5 text-[clamp(2.85rem,13vw,4.5rem)] tracking-[0.02em]"
-          >
-            {EVENT_CONFIG.bride.firstName}
-          </span>
-          <span className="mt-0.5 block overflow-hidden text-[clamp(1.55rem,7vw,2.4rem)] tracking-[0.1em] text-mehendi-deep uppercase">
-            {EVENT_CONFIG.bride.lastName}
-          </span>
+        <h2 className="invitation-name">
+          <span>{EVENT_CONFIG.bride.firstName}</span>{" "}
+          <span>{EVENT_CONFIG.bride.lastName}</span>
         </h2>
 
         <div
@@ -143,23 +136,21 @@ export function HeroSection({
           className="relative z-10 h-px w-40 origin-center bg-gradient-to-r from-transparent via-gold to-transparent"
         />
 
-        {/* Welcome copy */}
-        <p
-          className="relative z-10 mt-5 max-w-[285px] font-serif text-[1.22rem] leading-[1.42] font-semibold text-ink sm:max-w-sm sm:text-[1.28rem]"
-        >
-          {EVENT_CONFIG.hero.welcomeText}
-        </p>
-
         {/* Date and venue */}
         <div
           className="relative z-10 mt-6 flex w-full flex-col items-center gap-1"
         >
-          <p className="font-serif text-[clamp(1.6rem,7vw,2.2rem)] font-bold tracking-[0.06em] text-ink">
+          <p className="font-serif text-[clamp(1.6rem,7vw,2.2rem)] font-semibold tracking-[0.015em] text-ink">
             {EVENT_CONFIG.date.display}
           </p>
-          <p className="font-serif text-xl font-bold tracking-[0.04em] text-[#80470c]">
-            {EVENT_CONFIG.date.timeHint}
-          </p>
+          <dl className="invitation-times">
+            {CELEBRATION_EVENTS.map(({ id, name, time }) => (
+              <div key={id}>
+                <dt>{name}</dt>
+                <dd>{time}</dd>
+              </div>
+            ))}
+          </dl>
           <p className="mt-0.5 max-w-full font-serif text-lg font-semibold tracking-[0.04em] text-ink-soft">
             <VenueLink />
           </p>
@@ -191,6 +182,8 @@ export function HeroSection({
     </section>
   );
 }
+
+
 
 
 

@@ -25,20 +25,15 @@ export interface NavigationAnchor {
 
 export const EVENT_CONFIG = {
   occasion: "Haldi & Mehendi",
-  familyLine: "The Rustagi Family invites you to celebrate",
+  familyLine: "The Rustagi family",
   bride: {
     firstName: "Saakshi",
     lastName: "Rustagi",
     fullName: "Saakshi Rustagi",
     monogram: "SR",
   },
-  hero: {
-    welcomeText:
-      "Join our family for an afternoon of sunlit haldi, fresh mehendi, folk melodies, and dinner together.",
-  },
   date: {
     display: "21 January 2027",
-    timeHint: "2:00 PM Onwards",
     /** ISO-8601 target timestamp used by the live countdown timer */
     countdownTargetIso: "2027-01-21T14:00:00+05:30",
   },
@@ -122,6 +117,8 @@ export const NAVIGATION_ANCHORS: readonly NavigationAnchor[] = [
   },
 
 ] as const;
+
+
 
 
 

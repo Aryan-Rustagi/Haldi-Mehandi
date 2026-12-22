@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Inter } from "next/font/google";
+import { Cormorant_Garamond, Great_Vibes, Inter } from "next/font/google";
 import { EVENT_CONFIG } from "@/constants/event";
 import "./globals.css";
 
@@ -10,6 +10,13 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
   preload: true,
   variable: "--font-cormorant",
+});
+
+const calligraphy = Great_Vibes({
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+  variable: "--font-calligraphy",
 });
 
 const inter = Inter({
@@ -45,7 +52,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${inter.variable}`}
+      className={`${cormorant.variable} ${inter.variable} ${calligraphy.variable}`}
     >
       <body className="bg-ivory font-sans text-ink antialiased">
         {children}
@@ -53,4 +60,5 @@ export default function RootLayout({
     </html>
   );
 }
+
 

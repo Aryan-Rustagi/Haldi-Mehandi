@@ -33,10 +33,13 @@ export function Envelope({ phase, onOpen, children, onFinish }: EnvelopeProps) {
   useLayoutEffect(() => {
     const root = cover.current;
     if (!opening || !root) return;
+    // A swipe should go straight to the invitation, even mid-animation.
+    window.addEventListener("touchstart", onFinish, { passive: true, once: true });
+    let frame = 0;
     const ctx = gsap.context(() => {
       const find = (name: string) => root.querySelector<HTMLElement>("." + styles[name])!;
       const letter = find("letter");
-      const shell = find("envelope");
+      const shell = [find("back"), find("pocket"), find("flap")];
       const rect = letter.getBoundingClientRect();
       const center = window.innerHeight / 2 - rect.top - rect.height / 2;
       const rise = Math.min(rect.height * .56, rect.top - 24);
@@ -45,9 +48,20 @@ export function Envelope({ phase, onOpen, children, onFinish }: EnvelopeProps) {
       const top = main.querySelector(".arch-paper")!.getBoundingClientRect().top - rect.top - 16;
       const bottom = main.querySelector("h2")!.getBoundingClientRect().bottom - rect.top + 38;
       const scale = Math.min(1, rect.height / (bottom - top));
-      gsap.set(main, { scale, y: -top * scale, xPercent: -50, transformOrigin: "50% 0" });
-      gsap.set(letter, { visibility: "visible" });
+      // Size the sheet once. Reveal its edges without resizing the full page each frame.
+      const insetY = (window.innerHeight - rect.height) / 2;
+      const insetX = (window.innerWidth - rect.width) / 2;
+      gsap.set(main, {
+        scale, y: insetY - top * scale, xPercent: -50, transformOrigin: "50% 0",
+      });
+      gsap.set(letter, {
+        width: window.innerWidth, height: window.innerHeight,
+        left: letter.offsetLeft - insetX, top: letter.offsetTop - insetY,
+        clipPath: `inset(${insetY}px ${insetX}px round 5px)`, visibility: "visible",
+      });
       const tl = gsap.timeline({ defaults: { ease: "power2.inOut" }, onComplete: onFinish });
+
+
 
       // The flap passes behind the insert exactly as it turns edge-on.
       tl.to([find("intro"), find("hint")], { opacity: 0, duration: .55 }, 0)
@@ -57,27 +71,37 @@ export function Envelope({ phase, onOpen, children, onFinish }: EnvelopeProps) {
         .set(find("flap"), { zIndex: 0 }, .86)
         .to(find("flap"), { rotationX: 178, duration: .62, ease: "power2.out" }, .86)
         .to(letter, { y: -rise, rotation: -2, duration: 1.8 }, 1.02)
-        .to(shell, { "--drop": rect.height * .63 + "px", duration: 1.8 }, 1.02)
+        .to(shell, { y: rect.height * .63, duration: 1.8 }, 1.02)
         .set(letter, { zIndex: 5 }, 2.82)
-        .to(shell, { "--drop": window.innerHeight + rect.height + "px", duration: 1.25, ease: "power2.in" }, 2.82)
+        .to(shell, { y: window.innerHeight + rect.height, duration: 1.25, ease: "power2.in" }, 2.82)
         .to(letter, { y: center, rotation: 0, duration: 1.4 }, 2.82)
-        .to(letter, {
-          width: window.innerWidth, height: window.innerHeight,
-          left: (rect.width - window.innerWidth) / 2 + letter.offsetLeft,
-          top: (rect.height - window.innerHeight) / 2 + letter.offsetTop,
-          borderRadius: 0, duration: 1.85,
-        }, 2.98)
-        .to(main, { scale: 1, y: 0, duration: 1.85 }, 2.98)
-        .to(letter, { "--edge": "-14px", duration: .6 }, 4.23);
+        .to(letter, { clipPath: "inset(0px 0px round 0px)", duration: 1.85 }, 2.98)
+        .to(main, { scale: 1, y: 0, duration: 1.85 }, 2.98);
+
+      // Keep the opening on a real-time clock even if a slow frame stalls GSAP.
+      if (matchMedia("(any-pointer: coarse), (max-width: 820px)").matches) {
+        tl.pause();
+        const start = performance.now();
+        const advance = (now: number) => {
+          const progress = Math.min(1, Math.max(0, (now - start) / 3100));
+          tl.progress(progress);
+          if (progress < 1) frame = requestAnimationFrame(advance);
+        };
+        frame = requestAnimationFrame(advance);
+      }
     }, root);
-    return () => ctx.revert();
+    return () => {
+      window.removeEventListener("touchstart", onFinish);
+      cancelAnimationFrame(frame);
+      ctx.revert();
+    };
   }, [opening, onFinish]);
   return (
     <div ref={cover} className={open ? styles.unwrapped : styles.cover} data-opening={opening}>
       <div className={styles.frame} />
       <div className={styles.intro}>
         <IndianLotusOrnament className="mx-auto w-44" />
-        <p className={styles.caption}>The Rustagi family invites you</p>
+        <p className={styles.caption}>An invitation from the Rustagi family</p>
         <h1>Haldi <em>&amp;</em> Mehendi</h1>
       </div>
       <div className={styles.envelope}>
@@ -151,5 +175,9 @@ function Filigree() {
     </svg>
   );
 }
+
+
+
+
 
 
