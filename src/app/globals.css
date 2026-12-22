@@ -1,0 +1,427 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #1e1812;
+  --color-ink-soft: #4a3d31;
+  --color-gold: #a6740e;
+  --color-gold-bright: #cf9924;
+  --color-champagne: #f5e9ce;
+  --color-ivory: #fffdf7;
+  --color-haldi: #de8b12;
+  --color-haldi-soft: #fbe5a6;
+  --color-mehendi: #0f5c38;
+  --color-mehendi-deep: #093d24;
+
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #fffdf7;
+    color: #1e1812;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #fffdf7;
+    color: #1e1812;
+    overflow-x: hidden;
+    overscroll-behavior-y: none;
+  }
+
+  ::selection {
+    background-color: rgba(222, 139, 18, 0.24);
+    color: #1e1812;
+  }
+}
+
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 220px 220px;
+}
+
+/* Solid, high-contrast royal display colors (never transparent text-clip that can hide text) */
+.gold-foil-text {
+  color: #86500e;
+  text-shadow: 0 1px 0 rgba(255, 253, 247, 0.8);
+}
+
+.haldi-mehendi-title {
+  color: #0f5c38;
+  text-shadow: 0 1px 0 rgba(255, 253, 247, 0.85);
+}
+
+@keyframes slow-mandala-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-mandala-slow {
+  animation: slow-mandala-spin 52s linear infinite;
+}
+
+@keyframes subtle-glow-breathe {
+  0%,
+  100% {
+    transform: scale(0.94);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+.animate-glow-breathe {
+  animation: subtle-glow-breathe 4s ease-in-out infinite;
+}
+
+@keyframes cta-sheen {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  45%,
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+.animate-cta-sheen {
+  animation: cta-sheen 4.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Unified Arched Celebrations Pavilion */
+.programme {
+  position: relative;
+  z-index: 10;
+  padding: 4.5rem 1.25rem 3.5rem;
+  text-align: center;
+  color: #174b38;
+}
+
+.programme header p,
+.chapter,
+.ceremony-time {
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+.programme header p {
+  margin-top: 1rem;
+  color: #88581c;
+}
+
+.programme h2 {
+  font: 700 clamp(2.7rem, 8vw, 4.8rem) / 1.12 var(--font-serif);
+  color: #0f5c38;
+  margin-top: 0.25rem;
+}
+
+.ceremonies {
+  max-width: 68rem;
+  margin: 2.5rem auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.ceremonies article {
+  position: relative;
+  overflow: hidden;
+  padding: 1.1rem 1.4rem 2.6rem;
+  border-radius: 48% 48% 1.25rem 1.25rem / 7rem 7rem 1.25rem 1.25rem;
+  background: linear-gradient(var(--wash), rgba(255, 253, 247, 0.96));
+  border: 2px solid #be903e;
+  box-shadow: 0 22px 60px rgba(30, 24, 18, 0.08);
+  backdrop-filter: blur(10px);
+}
+
+#haldi {
+  --wash: #ffedbf;
+  color: #90520b;
+}
+
+#mehendi {
+  --wash: #deeddf;
+  color: #14583d;
+}
+
+#dinner {
+  background: radial-gradient(ellipse at top, #343655, #151a34 70%);
+  color: #fbd78c;
+}
+
+.ceremonies article::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: inherit;
+  border: 1px solid #be903e;
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.ceremony-art {
+  display: block;
+  width: 100%;
+  max-width: 315px;
+  margin: auto;
+  position: relative;
+}
+
+.chapter {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  padding-top: .25rem;
+}
+
+.chapter::before,
+.chapter::after {
+  content: "";
+  width: 2rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.45;
+}
+
+.ceremonies h3 {
+  position: relative;
+  z-index: 1;
+  font: 700 clamp(2.8rem, 5vw, 3.8rem) / 1.18 var(--font-serif);
+  margin-top: 0.25rem;
+}
+
+.ceremony-time {
+  position: relative;
+  z-index: 1;
+  margin: 0.4rem 0 1.1rem;
+  font-size: 1rem;
+  letter-spacing: 0.14em;
+  color: #1e1812;
+}
+
+.ceremony-copy {
+  position: relative;
+  z-index: 1;
+  font: 600 1.23rem / 1.5 var(--font-serif);
+  color: #2f251d;
+  text-wrap: balance;
+  max-width: 17.5rem;
+  margin: auto;
+}
+
+@media (max-width: 767px) {
+  .ceremonies {
+    grid-template-columns: 1fr;
+    max-width: 24.5rem;
+    gap: 1.85rem;
+  }
+
+  header.fixed {
+    background: linear-gradient(rgba(255, 253, 247, 0.94) 65%, transparent);
+    padding: max(0.6rem, env(safe-area-inset-top)) 0.75rem 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-mandala-slow,
+  .animate-glow-breathe,
+  .animate-cta-sheen {
+    animation: none !important;
+  }
+}
+
+/* Tie each line to its own viewport position. Unsupported browsers show the text immediately. */
+@keyframes ceremony-rise {
+  from { opacity: 0; transform: translateY(1.4rem); clip-path: inset(0 0 100% 0) }
+  to { opacity: 1; transform: translateY(0); clip-path: inset(0) }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .programme header > *, .ceremonies article > :is(.chapter,h3,p) {
+      animation: ceremony-rise 1s cubic-bezier(.22,.65,.3,1) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 24%;
+    }
+  }
+}
+
+
+.occasion-title {
+  margin: .6rem 0 .8rem;
+  font: 700 clamp(3.35rem, 16.8vw, 4.25rem)/.98 var(--font-serif);
+  letter-spacing: -.035em;
+  color: #073f30;
+  text-shadow: 0 2px 0 #fff8df, 0 4px 12px #71450916;
+}
+.occasion-title > span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: .09em;
+  margin: -.07em 0;
+}
+.occasion-title .occasion-join {
+  font-size: .62em;
+  font-style: italic;
+  font-weight: 600;
+  color: #986008;
+  gap: .36em;
+}
+.occasion-join i {
+  position: relative;
+  width: 1.75em;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #bd862b);
+  transform-origin: right;
+}
+.occasion-join i:last-child {
+  transform-origin: left;
+  background: linear-gradient(90deg, #bd862b, transparent);
+}
+.occasion-join b {
+  position: absolute;
+  left: 40%;
+  top: -.5em;
+  font-size: .55em;
+  color: #da971f;
+  opacity: 0;
+  text-shadow: 0 0 8px #ffc346;
+}
+@media (min-width: 640px) {
+  .occasion-title { font-size: 5.5rem }
+}
+
+.venue-details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: .85rem auto 0;
+  max-width: 19rem;
+  text-wrap: balance;
+  font: 600 1.1rem/1.35 var(--font-serif);
+  letter-spacing: normal;
+  color: #442e1e;
+}
+.venue-details strong {
+  font-size: 1.75rem;
+  color: #104835;
+  margin-bottom: .25rem;
+}
+.venue-details a {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  padding: 0 1.25rem;
+  min-height: 50px;
+  margin-top: .9rem;
+  border: 1px solid #ad7626;
+  border-radius: 999px;
+  background: linear-gradient(135deg,#185641,#063427);
+  box-shadow: inset 0 0 0 3px #103f31, inset 0 0 0 4px #dbb775, 0 6px 15px #50341024;
+  font: 600 .71rem/1.3 var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: #fff7df;
+}
+.venue-details a :is(svg,span) { color: #ffda84; font-size: 1rem }
+.venue-details a:hover { background: #215d45 }
+.venue-details a:focus-visible { outline: 3px solid #986008; outline-offset: 4px }
+
+@keyframes pavilion-open {
+  from { opacity: .25; translate: 0 36px; rotate: x -18deg; scale: .94 }
+  to { opacity: 1; translate: 0 0; rotate: x 0deg; scale: 1 }
+}
+@keyframes foil-sweep {
+  from { transform: translateX(-120%) skewX(-23deg) }
+  to { transform: translateX(120%) skewX(-23deg) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ceremonies { perspective: 1100px }
+  .ceremonies article.arrived {
+    transform-origin: 50% 85%;
+    animation: pavilion-open .95s cubic-bezier(.2,.8,.25,1) backwards;
+  }
+  .ceremonies article.arrived::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent 25%, #fff9daaa, transparent 75%);
+    animation: foil-sweep 1.35s .18s ease-in-out both;
+  }
+  @media (min-width: 768px) {
+    .ceremonies #mehendi.arrived { animation-delay: .13s }
+    .ceremonies #dinner.arrived { animation-delay: .26s }
+  }
+}
+
+#dinner :is(.ceremony-time,.ceremony-copy) { color: #fff4dc }
+.ceremonies article::before { border-color: #bd923f; opacity: .74 }
+.ceremonies .chapter { color: #885720; font-family: var(--font-serif); font-size: 1.1rem }
+#dinner .chapter { color: #fbd78c }
+.ceremonies .chapter::before, .ceremonies .chapter::after {
+  width: 3.4rem;
+  background: #bc8428;
+  opacity: .85;
+}
+@keyframes art-rise {
+  from { opacity: 0; transform: translateY(24px) scale(.86) }
+  to { opacity: 1; transform: none }
+}
+@keyframes henna-draw { from { stroke-dashoffset: 450 } to { stroke-dashoffset: 0 } }
+@keyframes flower-open { from { transform: scale(.1) rotate(-55deg) } }
+@keyframes petal-drop {
+  0% { opacity: 0; transform: translate(0,-32px) }
+  30% { opacity: 1 }
+  100% { opacity: 0; transform: translate(-15px,49px) rotate(135deg) }
+}
+@keyframes star-light { 0%,100% { opacity: .2; transform: scale(.5) } 50% { opacity: 1; transform: scale(1.15) } }
+@keyframes lamp-swing { from { transform: rotate(-5deg) } to { transform: rotate(5deg) } }
+@keyframes lid-lift { 0%,100% { transform: none } 50% { transform: translateY(-13px) rotate(-5deg) } }
+@media (prefers-reduced-motion: no-preference) {
+  .arrived .ceremony-art { animation: art-rise 1s .22s cubic-bezier(.16,.8,.22,1) backwards }
+  .arrived .bloom { animation: flower-open 1s .5s ease-out backwards }
+  .arrived .petal { animation: petal-drop 3.7s ease-in-out infinite both }
+  .arrived .henna-ink path:not([stroke-dasharray]) {
+    stroke-dasharray: 450;
+    animation: henna-draw 2.1s .45s ease-in-out backwards;
+  }
+  .arrived .cone { animation: lid-lift 1.7s .45s ease-in-out; transform-origin: 158px 148px }
+  .arrived .art-star { animation: star-light 3s ease-in-out infinite }
+  .arrived .lantern { animation: lamp-swing 3.1s ease-in-out infinite alternate }
+  .arrived .cloche { animation: lid-lift 2s .55s ease-in-out; transform-origin: 150px 147px }
+}
