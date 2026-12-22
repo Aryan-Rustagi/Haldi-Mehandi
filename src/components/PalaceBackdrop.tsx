@@ -99,7 +99,7 @@ export function PalaceBackdrop({ prefersReducedMotion }: PalaceBackdropProps) {
           fill
           priority
           sizes="100vw"
-          quality={80}
+          quality={75}
           className="object-cover object-center brightness-[1.08] contrast-[0.92] saturate-[0.95]"
         />
       </div>

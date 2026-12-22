@@ -63,7 +63,7 @@ export function HeroSection({
     <section
       id="hero"
       ref={sectionRef}
-      className="relative z-10 flex min-h-[100svh] w-full flex-col items-center justify-center overflow-hidden px-3 pt-20 pb-22 text-ink sm:px-6"
+      className="relative z-10 flex min-h-[100svh] w-full flex-col items-center justify-center overflow-x-clip px-3 pt-16 pb-10 text-ink sm:px-6 sm:pt-20 sm:pb-16"
     >
       {/* Sunlit Haldi halo behind the Jharokha arch */}
       <div
@@ -73,7 +73,7 @@ export function HeroSection({
 
       <div
         ref={frameRef}
-        className="relative z-10 flex w-full max-w-[390px] flex-col items-center justify-between overflow-hidden px-9 pt-32 pb-9 text-center will-change-transform sm:max-w-lg sm:px-14 sm:pt-36 sm:pb-12"
+        className="relative z-10 flex w-full max-w-[390px] flex-col items-center justify-between overflow-x-clip px-7 pt-24 pb-12 text-center sm:max-w-lg sm:px-14 sm:pt-32 sm:pb-12"
       >
         {/* Gilded Jharokha arch that draws itself */}
         <svg

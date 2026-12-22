@@ -73,7 +73,12 @@ export function useLenisGsap({
     (sectionId: string) => {
       if (typeof window === "undefined") return;
 
-      const offset = CEREMONY_SUB_ANCHORS.has(sectionId) ? -120 : 0;
+      const offset =
+        sectionId === "hero"
+          ? 0
+          : CEREMONY_SUB_ANCHORS.has(sectionId)
+            ? -110
+            : -76;
       const lenis = lenisRef.current;
 
       if (lenis && !prefersReducedMotion) {

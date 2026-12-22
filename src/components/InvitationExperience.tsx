@@ -1,7 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
-import { Envelope, Farewell, Petals } from "./Stationery";
+import { Farewell, Petals } from "./Stationery";
 import { useMobileLayout } from "@/hooks/useMobileLayout";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useInvitationAudio } from "@/hooks/useInvitationAudio";
@@ -20,62 +19,42 @@ interface InvitationExperienceProps {
 export function InvitationExperience({ audioSrc }: InvitationExperienceProps) {
   const prefersReducedMotion = useReducedMotion();
   const mobile = useMobileLayout();
-  const [phase, setPhase] = useState<"sealed" | "opening" | "open">("sealed");
-  const { audioRef, isMuted, startMusic, toggleMute } = useInvitationAudio();
+  const { audioRef, isMuted, toggleMute } = useInvitationAudio();
   const { scrollToSection } = useLenisGsap({
-    enabled: phase === "open" && !mobile,
+    enabled: !mobile,
     prefersReducedMotion,
   });
 
-  const finish = useCallback(() => setPhase("open"), []);
-
-  function openInvitation() {
-    if (audioSrc) startMusic();
-    window.scrollTo(0, 0);
-    setPhase(prefersReducedMotion ? "open" : "opening");
-  }
-
   return (
     <div className="relative min-h-[100svh] w-full bg-ivory">
-      {audioSrc && <audio ref={audioRef} src={audioSrc} loop preload="auto" />}
+      {audioSrc && <audio ref={audioRef} src={audioSrc} loop preload="none" />}
 
       <Petals />
-      <Envelope phase={phase} onOpen={openInvitation} onFinish={finish}>
-        <PalaceBackdrop prefersReducedMotion={phase !== "open" || mobile || prefersReducedMotion} />
+      <PalaceBackdrop prefersReducedMotion={mobile || prefersReducedMotion} />
 
-        {phase === "open" && (
-          <NavigationChrome
-            isMuted={audioSrc ? isMuted : null}
-            onToggleMute={toggleMute}
-            onNavigate={scrollToSection}
-            prefersReducedMotion={prefersReducedMotion}
-          />
-        )}
+      <NavigationChrome
+        isMuted={audioSrc ? isMuted : null}
+        onToggleMute={toggleMute}
+        onNavigate={scrollToSection}
+        prefersReducedMotion={prefersReducedMotion}
+      />
 
-        <main className="relative z-10">
-          <HeroSection
-            active={phase === "open" && !mobile}
-            prefersReducedMotion={prefersReducedMotion}
-            onExploreClick={() => scrollToSection("celebrations")}
-          />
+      <main className="relative z-10">
+        <HeroSection
+          active={!mobile}
+          prefersReducedMotion={prefersReducedMotion}
+          onExploreClick={() => scrollToSection("celebrations")}
+        />
 
-          {phase === "open" && (
-            <>
-              <GoldHairlineDivider prefersReducedMotion={mobile || prefersReducedMotion} />
+        <GoldHairlineDivider prefersReducedMotion={mobile || prefersReducedMotion} />
 
-              <CelebrationsSection prefersReducedMotion={prefersReducedMotion} />
+        <CelebrationsSection prefersReducedMotion={prefersReducedMotion} />
 
-              <GoldHairlineDivider prefersReducedMotion={mobile || prefersReducedMotion} />
+        <GoldHairlineDivider prefersReducedMotion={mobile || prefersReducedMotion} />
 
-              <CountdownSection prefersReducedMotion={prefersReducedMotion} />
-              <Farewell />
-            </>
-          )}
-        </main>
-      </Envelope>
+        <CountdownSection prefersReducedMotion={prefersReducedMotion} />
+        <Farewell />
+      </main>
     </div>
   );
 }
-
-
-

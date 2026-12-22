@@ -40,7 +40,7 @@ export function CelebrationsSection({
             <motion.article
               key={event.id}
               id={event.id}
-              viewport={{ once: true, amount: 0.12 }}
+              viewport={{ once: true, amount: "some" }}
               onViewportEnter={(entry) => entry?.target.classList.add("arrived")}
               whileHover={prefersReducedMotion ? undefined : { y: -6, scale: 1.012 }}
               transition={{ duration: 0.45, ease: SILK_EASE }}

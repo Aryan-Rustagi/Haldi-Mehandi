@@ -44,8 +44,13 @@ export const EVENT_CONFIG = {
     mapsUrl: "https://maps.app.goo.gl/qMaf8NdduqdicNW5A",
   },
   audio: {
-    filenames: ["nachde-ne-saare.mp3", "nachde-ne-saare.m4a"],
-    targetVolume: 0.48,
+    filenames: [
+      "nachde-ne-saare.mp3",
+      "nachde-ne-saare.m4a",
+      "shaadi-dhol.wav",
+      "royal-ambience.wav",
+    ],
+    targetVolume: 0.45,
     fadeInDuration: 2,
     storageKey: "saakshi-haldi-mehendi-audio-muted",
   },
@@ -53,7 +58,6 @@ export const EVENT_CONFIG = {
     heading: "Celebrations",
     subtitle: "21 January 2027",
   },
-
 } as const;
 
 export const CELEBRATION_EVENTS: readonly CelebrationEvent[] = [
@@ -98,7 +102,7 @@ export const NAVIGATION_ANCHORS: readonly NavigationAnchor[] = [
   {
     id: "celebrations",
     label: "Schedule",
-    subtitle: "21st January",
+    subtitle: "21 January 2027",
   },
   {
     id: "haldi",
@@ -115,12 +119,9 @@ export const NAVIGATION_ANCHORS: readonly NavigationAnchor[] = [
     label: "Dinner",
     subtitle: "8:00 PM",
   },
-
+  {
+    id: "countdown",
+    label: "Countdown",
+    subtitle: "21 January 2027",
+  },
 ] as const;
-
-
-
-
-
-
-

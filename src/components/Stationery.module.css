@@ -11,8 +11,7 @@
   text-align: center;
   color: #f4d591;
   font-family: var(--font-serif);
-  background: radial-gradient(ellipse at 50% 43%, #184937bd, #051e19f5 85%),
-    url("/images/courtyard-haldi.jpg") center 58% / cover;
+  background: radial-gradient(ellipse at 50% 43%, #184937, #051e19 88%);
 }
 .frame {
   position: absolute;
