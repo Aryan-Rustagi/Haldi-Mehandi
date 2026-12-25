@@ -1,0 +1,97 @@
+name: CI & Deploy to Vercel
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Typecheck, Lint & Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+
+  deploy:
+    name: Deploy Latest Commit to Vercel
+    needs: verify
+    if: >-
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
+      github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check Vercel deployment secrets
+        id: check
+        run: |
+          if [ -n "$VERCEL_TOKEN" ] && [ -n "$VERCEL_ORG_ID" ] && [ -n "$VERCEL_PROJECT_ID" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Skipped Vercel deploy because VERCEL_TOKEN, VERCEL_ORG_ID, and VERCEL_PROJECT_ID GitHub repository secrets are not set yet."
+            {
+              echo "### Vercel CI/CD Configured — Action Needed"
+              echo "Add these 3 secrets under **Settings → Secrets and variables → Actions** to enable automated Vercel deploys on every push to \`main\`:"
+              echo "- \`VERCEL_TOKEN\`"
+              echo "- \`VERCEL_ORG_ID\`"
+              echo "- \`VERCEL_PROJECT_ID\`"
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.check.outputs.configured == 'true'
+        with:
+          node-version: "22"
+
+      - name: Install Vercel CLI
+        if: steps.check.outputs.configured == 'true'
+        run: npm install -g vercel@69.10.0
+
+      - name: Pull Vercel production environment
+        if: steps.check.outputs.configured == 'true'
+        run: vercel pull --yes --environment=production
+
+      - name: Build production bundle for Vercel
+        if: steps.check.outputs.configured == 'true'
+        run: vercel build --prod
+
+      - name: Deploy prebuilt bundle to production
+        id: vercel_deploy
+        if: steps.check.outputs.configured == 'true'
+        run: |
+          DEPLOY_URL="$(vercel deploy --prebuilt --prod --yes)"
+          echo "url=$DEPLOY_URL" >> "$GITHUB_OUTPUT"
+          echo "### Vercel Production Deployment" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Commit:** \`${{ github.sha }}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Live URL:** $DEPLOY_URL" >> "$GITHUB_STEP_SUMMARY"
