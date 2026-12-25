@@ -39,7 +39,8 @@ function writeStoredMuted(muted: boolean) {
 /**
  * Lightweight audio lifecycle:
  * - Never blocks initial page load (`preload="none"` on `<audio>`)
- * - Starts gently on the first tap/click/key gesture (never consumes scroll swipes)
+ * - Can be started directly from the envelope tap gesture (`startMusic`)
+ * - Falls back to first tap/click/key gesture if started without envelope tap
  * - Persists mute state in localStorage without synchronous effect setState
  */
 export function useInvitationAudio() {
@@ -85,6 +86,11 @@ export function useInvitationAudio() {
       });
   }, []);
 
+  const startMusic = useCallback(() => {
+    if (startedRef.current || getStoredMutedSnapshot()) return;
+    play();
+  }, [play]);
+
   useEffect(() => {
     if (storedMuted) return;
 
@@ -129,5 +135,5 @@ export function useInvitationAudio() {
     fade.current?.kill();
   }, []);
 
-  return { audioRef, isMuted, toggleMute };
+  return { audioRef, isMuted, startMusic, toggleMute };
 }

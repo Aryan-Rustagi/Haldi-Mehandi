@@ -91,7 +91,7 @@ export function PalaceBackdrop({ prefersReducedMotion }: PalaceBackdropProps) {
       {/* Real Sunlit Rajasthani Marigold Courtyard Backdrop */}
       <div
         ref={imageLayerRef}
-        className="absolute inset-0 origin-center opacity-50 will-change-transform"
+        className={`absolute inset-0 origin-center opacity-50 ${prefersReducedMotion ? "" : "will-change-transform"}`}
       >
         <Image
           src="/images/courtyard-haldi.jpg"
@@ -100,7 +100,7 @@ export function PalaceBackdrop({ prefersReducedMotion }: PalaceBackdropProps) {
           priority
           sizes="100vw"
           quality={75}
-          className="object-cover object-center brightness-[1.08] contrast-[0.92] saturate-[0.95]"
+          className="object-cover object-center md:brightness-[1.08] md:contrast-[0.92] md:saturate-[0.95]"
         />
       </div>
 
@@ -113,7 +113,7 @@ export function PalaceBackdrop({ prefersReducedMotion }: PalaceBackdropProps) {
       {/* Lazy-loaded 3D Sunlit Gold & Emerald Shimmer Sparks */}
       <div
         ref={threeLayerRef}
-        className="absolute inset-0 origin-center will-change-transform"
+        className={`absolute inset-0 origin-center ${prefersReducedMotion ? "" : "will-change-transform"}`}
       >
         {!prefersReducedMotion && <HeroCanvas prefersReducedMotion={false} />}
       </div>

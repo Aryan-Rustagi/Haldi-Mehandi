@@ -480,6 +480,15 @@ html.lenis body {
   nav.fixed {
     backdrop-filter: none !important;
   }
+  #hero .blur-2xl,
+  #hero svg {
+    filter: none !important;
+  }
+  .animate-mandala-slow,
+  .art-star,
+  .lantern {
+    animation: none !important;
+  }
   .paper-grain {
     display: none;
   }

@@ -68,7 +68,7 @@ export function HeroSection({
       {/* Sunlit Haldi halo behind the Jharokha arch */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-[45%] left-1/2 z-0 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(247,183,51,0.38)_0%,rgba(232,155,30,0.12)_42%,transparent_70%)] blur-2xl"
+        className="pointer-events-none absolute top-[45%] left-1/2 z-0 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(247,183,51,0.34)_0%,rgba(232,155,30,0.1)_42%,transparent_70%)] md:blur-2xl"
       />
 
       <div
@@ -81,7 +81,7 @@ export function HeroSection({
           fill="none"
           preserveAspectRatio="none"
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full text-gold drop-shadow-[0_16px_45px_rgba(232,155,30,0.2)]"
+          className="pointer-events-none absolute inset-0 h-full w-full text-gold md:drop-shadow-[0_16px_45px_rgba(232,155,30,0.2)]"
         >
           <path className="arch-paper" d={ARCH_PATH} fill="rgba(255, 253, 247, 0.9)" />
           <path
@@ -172,7 +172,7 @@ export function HeroSection({
             <span>Scroll for schedule</span>
             <motion.span
               aria-hidden="true"
-              animate={prefersReducedMotion ? undefined : { y: [0, 6, 0] }}
+              animate={active && !prefersReducedMotion ? { y: [0, 6, 0] } : undefined}
               transition={{ duration: 2.1, repeat: Infinity, ease: "easeInOut" }}
               className="block h-5 w-px bg-gradient-to-b from-mehendi to-transparent"
             />
