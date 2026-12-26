@@ -63,7 +63,7 @@ export function HeroSection({
     <section
       id="hero"
       ref={sectionRef}
-      className="relative z-10 flex min-h-[100svh] w-full flex-col items-center justify-center overflow-x-clip px-3 pt-16 pb-10 text-ink sm:px-6 sm:pt-20 sm:pb-16"
+      className="relative z-10 flex min-h-[100svh] w-full flex-col items-center justify-center overflow-x-clip px-3 pt-12 pb-6 text-ink sm:px-6 sm:pt-20 sm:pb-16"
     >
       {/* Sunlit Haldi halo behind the Jharokha arch */}
       <div
@@ -73,7 +73,7 @@ export function HeroSection({
 
       <div
         ref={frameRef}
-        className="relative z-10 flex w-full max-w-[390px] flex-col items-center justify-between overflow-x-clip px-7 pt-24 pb-12 text-center sm:max-w-lg sm:px-14 sm:pt-32 sm:pb-12"
+        className="relative z-10 flex w-full max-w-[390px] flex-col items-center justify-between overflow-x-clip px-6 pt-18 pb-7 text-center sm:max-w-lg sm:px-14 sm:pt-32 sm:pb-12"
       >
         {/* Gilded Jharokha arch that draws itself */}
         <svg
@@ -138,7 +138,7 @@ export function HeroSection({
 
         {/* Date and venue */}
         <div
-          className="relative z-10 mt-6 flex w-full flex-col items-center gap-1"
+          className="relative z-10 mt-4 flex w-full flex-col items-center gap-1 sm:mt-6"
         >
           <p className="font-serif text-[clamp(1.6rem,7vw,2.2rem)] font-semibold tracking-[0.015em] text-ink">
             {EVENT_CONFIG.date.display}
@@ -158,7 +158,7 @@ export function HeroSection({
 
         {/* Decoupled scroll cue (GSAP fades wrapper, Framer Motion owns spring button) */}
         <div
-          className="relative z-10 mt-6 flex w-full justify-center"
+          className="relative z-10 mt-4 flex w-full justify-center sm:mt-6"
         >
           <motion.button
             type="button"

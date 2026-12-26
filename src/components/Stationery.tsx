@@ -74,6 +74,15 @@ export function Envelope({
           onOpen();
         }
       }}
+      onTouchEnd={(e) => {
+        if (phase !== "sealed" || touchStartYRef.current === null) return;
+        const endY = e.changedTouches[0]?.clientY ?? touchStartYRef.current;
+        const delta = touchStartYRef.current - endY;
+        touchStartYRef.current = null;
+        if (delta > 24) {
+          onOpen();
+        }
+      }}
       onWheel={(e) => {
         if (phase === "sealed" && e.deltaY > 10) {
           onOpen();
@@ -124,10 +133,16 @@ export function Envelope({
         </span>
       </button>
 
-      <div className={styles.hint}>
+      <button
+        type="button"
+        className={styles.hintButton}
+        onClick={onOpen}
+        disabled={phase === "opening"}
+        aria-label="Open invitation"
+      >
         <p className={styles.caption}>Tap seal to open</p>
         <p>{EVENT_CONFIG.date.display}</p>
-      </div>
+      </button>
     </div>
   );
 }

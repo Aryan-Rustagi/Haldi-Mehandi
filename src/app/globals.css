@@ -336,8 +336,8 @@ html.lenis body {
 
 .invitation-name {
   position: relative;
-  margin: 1rem 0 0.9rem;
-  font: 400 clamp(3.4rem, 16vw, 5.2rem) / 0.98 var(--font-calligraphy), cursive;
+  margin: 0.55rem 0 0.5rem;
+  font: 400 clamp(3.1rem, 15vw, 5.2rem) / 0.96 var(--font-calligraphy), cursive;
   color: #85500e;
   text-shadow: 0 1px #fff9df, 0 3px 10px #a56b1220;
 }
@@ -348,6 +348,7 @@ html.lenis body {
 
 @media (min-width: 640px) {
   .invitation-name {
+    margin: 1rem 0 0.9rem;
     font-size: 6.2rem;
   }
 }

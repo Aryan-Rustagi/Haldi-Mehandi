@@ -39,14 +39,14 @@ export const drawerBackdropVariants: Variants = {
   closed: {
     opacity: 0,
     transition: {
-      duration: 0.8,
+      duration: 0.32,
       ease: SILK_EASE,
     },
   },
   open: {
     opacity: 1,
     transition: {
-      duration: 0.9,
+      duration: 0.55,
       ease: SILK_EASE,
     },
   },
@@ -70,9 +70,9 @@ export const drawerListVariants: Variants = {
 export const drawerItemVariants: Variants = {
   closed: {
     opacity: 0,
-    y: 18,
+    y: 12,
     transition: {
-      duration: 0.55,
+      duration: 0.25,
       ease: SILK_EASE,
     },
   },
@@ -80,7 +80,7 @@ export const drawerItemVariants: Variants = {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.9,
+      duration: 0.65,
       ease: SILK_EASE,
     },
   },

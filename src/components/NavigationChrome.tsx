@@ -45,7 +45,7 @@ export function NavigationChrome({
     setDrawerOpen(false);
     window.setTimeout(() => {
       onNavigate(sectionId);
-    }, 180);
+    }, 120);
   };
 
   return (

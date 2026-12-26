@@ -47,8 +47,21 @@
   transition: opacity 0.28s ease-out;
 }
 
+.hintButton {
+  position: relative;
+  z-index: 1;
+  min-height: 44px;
+  padding: 0.4rem 1.25rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: opacity 0.26s ease-out;
+}
+
 .cover[data-phase="opening"] .intro,
-.cover[data-phase="opening"] .hint {
+.cover[data-phase="opening"] .hintButton {
   opacity: 0;
 }
 
@@ -213,14 +226,8 @@
   color: #ffe8c2;
 }
 
-.hint {
-  position: relative;
-  z-index: 1;
-  transition: opacity 0.26s ease-out;
-}
-
-.hint p:last-child {
-  font-size: 1.25rem;
+.hintButton p:last-child {
+  font-size: 1.2rem;
   color: #fff5dd;
   letter-spacing: 0.055em;
 }
@@ -287,10 +294,10 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .intro, .envelopeButton, .hint {
+  .intro, .envelopeButton, .hintButton {
     animation: settle 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   }
-  .hint {
+  .hintButton {
     animation-delay: 0.2s;
   }
   .halo {
@@ -300,7 +307,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .petals { display: none; }
-  .cover, .flap, .seal, .peekCard, .intro, .hint { transition: none; animation: none; }
+  .cover, .flap, .seal, .peekCard, .intro, .hintButton { transition: none; animation: none; }
 }
 
 @media (any-pointer: coarse), (hover: none), (max-width: 820px) {
