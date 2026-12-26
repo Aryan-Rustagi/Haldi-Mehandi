@@ -27,6 +27,11 @@
     overflow-x: clip;
   }
 
+  html[data-sealed="true"] {
+    overflow: hidden;
+    height: 100%;
+  }
+
   body {
     background-color: #fffdf7;
     color: #1e1812;

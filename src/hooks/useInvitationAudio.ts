@@ -37,11 +37,10 @@ function writeStoredMuted(muted: boolean) {
 }
 
 /**
- * Lightweight audio lifecycle:
- * - Never blocks initial page load (`preload="none"` on `<audio>`)
- * - Can be started directly from the envelope tap gesture (`startMusic`)
- * - Falls back to first tap/click/key gesture if started without envelope tap
- * - Persists mute state in localStorage without synchronous effect setState
+ * Audio lifecycle:
+ * - Attempts autoplay immediately on mount when unmuted
+ * - Starts reliably inside the envelope tap or any first click/touch/key gesture
+ * - Fades gently in via GSAP and persists mute state in localStorage
  */
 export function useInvitationAudio() {
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -57,11 +56,10 @@ export function useInvitationAudio() {
 
   const isMuted = storedMuted || playBlocked;
 
-  const play = useCallback(() => {
+  const play = useCallback((fromUserGesture = true) => {
     const audio = audioRef.current;
     if (!audio) return;
     audio.muted = false;
-    setPlayBlocked(false);
     fade.current?.kill();
 
     try {
@@ -82,19 +80,27 @@ export function useInvitationAudio() {
         setPlayBlocked(false);
       })
       .catch(() => {
-        if (audio.paused) setPlayBlocked(true);
+        if (fromUserGesture && audio.paused) {
+          setPlayBlocked(true);
+        }
       });
   }, []);
 
   const startMusic = useCallback(() => {
     if (startedRef.current || getStoredMutedSnapshot()) return;
-    play();
+    play(true);
   }, [play]);
 
   useEffect(() => {
     if (storedMuted) return;
 
+    // Attempt immediate autoplay when browser policy allows it.
+    if (!startedRef.current) {
+      play(false);
+    }
+
     const cleanup = () => {
+      window.removeEventListener("touchend", onFirstGesture);
       window.removeEventListener("click", onFirstGesture);
       window.removeEventListener("keydown", onFirstGesture);
     };
@@ -110,10 +116,13 @@ export function useInvitationAudio() {
       ) {
         return;
       }
-      cleanup();
-      play();
+      play(true);
+      if (startedRef.current) {
+        cleanup();
+      }
     };
 
+    window.addEventListener("touchend", onFirstGesture, { passive: true });
     window.addEventListener("click", onFirstGesture, { passive: true });
     window.addEventListener("keydown", onFirstGesture, { passive: true });
 
@@ -127,7 +136,7 @@ export function useInvitationAudio() {
       fade.current?.kill();
       audioRef.current?.pause();
     } else {
-      play();
+      play(true);
     }
   }, [isMuted, play]);
 

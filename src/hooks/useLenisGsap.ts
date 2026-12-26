@@ -78,7 +78,9 @@ export function useLenisGsap({
           ? 0
           : CEREMONY_SUB_ANCHORS.has(sectionId)
             ? -110
-            : -76;
+            : sectionId === "rsvp"
+              ? -92
+              : -76;
       const lenis = lenisRef.current;
 
       if (lenis && !prefersReducedMotion) {

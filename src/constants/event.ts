@@ -58,6 +58,26 @@ export const EVENT_CONFIG = {
     heading: "Celebrations",
     subtitle: "21 January 2027",
   },
+  rsvp: {
+    heading: "RSVP",
+    note: "Kindly confirm your presence with us.",
+    contacts: [
+      {
+        id: "rsvp-1",
+        displayPhone: "+91 85807 99610",
+        tel: "+918580799610",
+        whatsappUrl:
+          "https://wa.me/918580799610?text=Namaste!%20Delighted%20to%20RSVP%20for%20Saakshi%20Rustagi%27s%20Haldi%20%26%20Mehendi%20on%2021%20January%202027.",
+      },
+      {
+        id: "rsvp-2",
+        displayPhone: "+91 98823 40496",
+        tel: "+919882340496",
+        whatsappUrl:
+          "https://wa.me/919882340496?text=Namaste!%20Delighted%20to%20RSVP%20for%20Saakshi%20Rustagi%27s%20Haldi%20%26%20Mehendi%20on%2021%20January%202027.",
+      },
+    ],
+  },
 } as const;
 
 export const CELEBRATION_EVENTS: readonly CelebrationEvent[] = [
@@ -123,5 +143,10 @@ export const NAVIGATION_ANCHORS: readonly NavigationAnchor[] = [
     id: "countdown",
     label: "Countdown",
     subtitle: "21 January 2027",
+  },
+  {
+    id: "rsvp",
+    label: "RSVP",
+    subtitle: "Confirm your presence",
   },
 ] as const;

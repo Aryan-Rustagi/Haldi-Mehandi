@@ -30,6 +30,11 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: `${EVENT_CONFIG.bride.fullName} · ${EVENT_CONFIG.occasion}`,
   description: `You are warmly invited to celebrate the ${EVENT_CONFIG.occasion} of ${EVENT_CONFIG.bride.fullName} on ${EVENT_CONFIG.date.display}.`,
+  appleWebApp: {
+    capable: true,
+    title: EVENT_CONFIG.bride.fullName,
+    statusBarStyle: "black-translucent",
+  },
   openGraph: {
     title: `${EVENT_CONFIG.bride.fullName} · ${EVENT_CONFIG.occasion}`,
     description: `Celebrate Haldi, Mehendi & Dinner on ${EVENT_CONFIG.date.display}.`,

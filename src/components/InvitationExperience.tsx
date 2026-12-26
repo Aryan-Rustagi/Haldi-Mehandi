@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Envelope, Farewell, Petals } from "./Stationery";
 import { useMobileLayout } from "@/hooks/useMobileLayout";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -17,6 +17,22 @@ interface InvitationExperienceProps {
   audioSrc: string | null;
 }
 
+function requestAppFullscreen() {
+  if (typeof document === "undefined" || document.fullscreenElement) return;
+  const root = document.documentElement as HTMLElement & {
+    webkitRequestFullscreen?: () => Promise<void> | void;
+  };
+  try {
+    if (typeof root.requestFullscreen === "function") {
+      void root.requestFullscreen({ navigationUI: "hide" }).catch(() => {});
+    } else if (typeof root.webkitRequestFullscreen === "function") {
+      void Promise.resolve(root.webkitRequestFullscreen()).catch(() => {});
+    }
+  } catch {
+    // Some mobile browsers (such as iOS Safari) disallow programmatic fullscreen on <html>.
+  }
+}
+
 export function InvitationExperience({ audioSrc }: InvitationExperienceProps) {
   const prefersReducedMotion = useReducedMotion();
   const mobile = useMobileLayout();
@@ -27,8 +43,21 @@ export function InvitationExperience({ audioSrc }: InvitationExperienceProps) {
     prefersReducedMotion,
   });
 
+  useEffect(() => {
+    const html = document.documentElement;
+    if (phase === "sealed") {
+      html.dataset.sealed = "true";
+    } else {
+      delete html.dataset.sealed;
+    }
+    return () => {
+      delete html.dataset.sealed;
+    };
+  }, [phase]);
+
   const openInvitation = useCallback(() => {
     if (audioSrc) startMusic();
+    requestAppFullscreen();
     setPhase((prev) => {
       if (prev !== "sealed") return prev;
       return prefersReducedMotion ? "open" : "opening";
@@ -40,8 +69,17 @@ export function InvitationExperience({ audioSrc }: InvitationExperienceProps) {
   }, []);
 
   return (
-    <div className="relative min-h-[100svh] w-full bg-ivory">
-      {audioSrc && <audio ref={audioRef} src={audioSrc} loop preload="none" />}
+    <div className="relative min-h-[100dvh] w-full bg-ivory">
+      {audioSrc && (
+        <audio
+          ref={audioRef}
+          src={audioSrc}
+          loop
+          preload="auto"
+          autoPlay
+          playsInline
+        />
+      )}
 
       <Envelope
         phase={phase}

@@ -131,6 +131,49 @@ export function CountdownSection({ prefersReducedMotion }: CountdownSectionProps
             ))}
           </div>
 
+          <div
+            id="rsvp"
+            className="mt-8 w-full scroll-mt-24 border-t border-gold/30 pt-7"
+          >
+            <p className="text-[11px] font-bold tracking-[0.22em] text-mehendi uppercase">
+              {EVENT_CONFIG.rsvp.heading}
+            </p>
+            <p className="mx-auto mt-2 max-w-[300px] font-serif text-[1.08rem] leading-[1.45] font-semibold text-ink/90 sm:max-w-md sm:text-lg">
+              {EVENT_CONFIG.rsvp.note}
+            </p>
+
+            <div className="mx-auto mt-5 grid w-full max-w-md grid-cols-1 gap-3 sm:grid-cols-2">
+              {EVENT_CONFIG.rsvp.contacts.map((contact) => (
+                <div
+                  key={contact.id}
+                  className="flex flex-col items-center rounded-2xl border border-gold/45 bg-[linear-gradient(180deg,rgba(255,253,247,0.95)_0%,rgba(248,238,214,0.68)_100%)] px-3.5 py-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]"
+                >
+                  <p className="font-serif text-[1.15rem] font-bold tracking-[0.03em] text-ink tabular-nums">
+                    {contact.displayPhone}
+                  </p>
+                  <div className="mt-3 grid w-full grid-cols-2 gap-2">
+                    <a
+                      href={`tel:${contact.tel}`}
+                      aria-label={`Call ${contact.displayPhone} to RSVP`}
+                      className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-gold/60 bg-[#FFFDF8] px-3 text-[11px] font-bold tracking-[0.14em] text-[#7c4d0f] uppercase transition-colors duration-300 hover:border-mehendi hover:text-mehendi focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                    >
+                      Call
+                    </a>
+                    <a
+                      href={contact.whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`RSVP on WhatsApp to ${contact.displayPhone}`}
+                      className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#ad7626] bg-[linear-gradient(135deg,#185641,#063427)] px-3 text-[11px] font-bold tracking-[0.12em] text-[#fff7df] uppercase shadow-[0_4px_12px_rgba(6,52,39,0.22)] transition-colors duration-300 hover:bg-[#1e684e] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                    >
+                      WhatsApp
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
         </div>
       </motion.div>
 
