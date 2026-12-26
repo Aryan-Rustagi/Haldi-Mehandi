@@ -21,12 +21,14 @@ const INNER_ARCH_PATH =
 
 interface HeroSectionProps {
   active: boolean;
+  revealed: boolean;
   prefersReducedMotion: boolean;
   onExploreClick: () => void;
 }
 
 export function HeroSection({
   active,
+  revealed,
   prefersReducedMotion,
   onExploreClick,
 }: HeroSectionProps) {
@@ -63,6 +65,7 @@ export function HeroSection({
     <section
       id="hero"
       ref={sectionRef}
+      data-revealed={revealed ? "true" : "false"}
       className="relative z-10 flex min-h-[100svh] w-full flex-col items-center justify-center overflow-x-clip px-3 pt-12 pb-6 text-ink sm:px-6 sm:pt-20 sm:pb-16"
     >
       {/* Sunlit Haldi halo behind the Jharokha arch */}
@@ -83,14 +86,18 @@ export function HeroSection({
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 h-full w-full text-gold md:drop-shadow-[0_16px_45px_rgba(232,155,30,0.2)]"
         >
-          <path className="arch-paper" d={ARCH_PATH} fill="rgba(255, 253, 247, 0.9)" />
+          <path className="arch-paper" d={ARCH_PATH} fill="rgba(255, 253, 247, 0.92)" />
           <path
+            className="hero-arch-stroke"
             d={ARCH_PATH}
+            pathLength={100}
             stroke="currentColor"
             strokeWidth="1.75"
           />
           <path
+            className="hero-arch-inner"
             d={INNER_ARCH_PATH}
+            pathLength={100}
             stroke="#0F5C38"
             strokeWidth="0.8"
             opacity="0.5"
@@ -106,7 +113,7 @@ export function HeroSection({
         </div>
 
         {/* Crest and family lead */}
-        <div className="relative z-10 flex w-full flex-col items-center">
+        <div className="hero-stagger hero-stagger-1 relative z-10 flex w-full flex-col items-center">
           <div>
             <IndianLotusOrnament className="h-9 w-40 text-gold" />
           </div>
@@ -126,19 +133,19 @@ export function HeroSection({
           <p className="invitation-bridge">ceremonies of</p>
         </div>
 
-        <h2 className="invitation-name">
+        <h2 className="invitation-name hero-stagger hero-stagger-2">
           <span>{EVENT_CONFIG.bride.firstName}</span>{" "}
           <span>{EVENT_CONFIG.bride.lastName}</span>
         </h2>
 
         <div
           aria-hidden="true"
-          className="relative z-10 h-px w-40 origin-center bg-gradient-to-r from-transparent via-gold to-transparent"
+          className="hero-stagger hero-stagger-3 relative z-10 h-px w-40 origin-center bg-gradient-to-r from-transparent via-gold to-transparent"
         />
 
         {/* Date and venue */}
         <div
-          className="relative z-10 mt-4 flex w-full flex-col items-center gap-1 sm:mt-6"
+          className="hero-stagger hero-stagger-3 relative z-10 mt-4 flex w-full flex-col items-center gap-1 sm:mt-6"
         >
           <p className="font-serif text-[clamp(1.6rem,7vw,2.2rem)] font-semibold tracking-[0.015em] text-ink">
             {EVENT_CONFIG.date.display}
@@ -158,7 +165,7 @@ export function HeroSection({
 
         {/* Decoupled scroll cue (GSAP fades wrapper, Framer Motion owns spring button) */}
         <div
-          className="relative z-10 mt-4 flex w-full justify-center sm:mt-6"
+          className="hero-stagger hero-stagger-4 relative z-10 mt-4 flex w-full justify-center sm:mt-6"
         >
           <motion.button
             type="button"

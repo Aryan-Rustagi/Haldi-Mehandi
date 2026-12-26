@@ -15,6 +15,7 @@ export interface CelebrationEvent {
   venue: string;
   mapsUrl: string;
   description: string;
+  dressCode: string;
 }
 
 export interface NavigationAnchor {
@@ -58,6 +59,17 @@ export const EVENT_CONFIG = {
     heading: "Celebrations",
     subtitle: "21 January 2027",
   },
+  calendar: {
+    title: "Saakshi Rustagi — Haldi & Mehendi",
+    details:
+      "Haldi at 2:00 PM, Mehendi at 4:00 PM, and Dinner at 8:00 PM. Warmly hosted by The Rustagi family.",
+    location:
+      "Shikshak Sadan, DDA Market, Block B, Surajmal Vihar, New Delhi 110092",
+    /** 21 Jan 2027 14:00–23:00 IST converted to UTC for calendar portability */
+    startUtc: "20270121T083000Z",
+    endUtc: "20270121T173000Z",
+    icsFilename: "Saakshi-Haldi-Mehendi.ics",
+  },
   rsvp: {
     heading: "RSVP",
     note: "Kindly confirm your presence with us.",
@@ -90,6 +102,7 @@ export const CELEBRATION_EVENTS: readonly CelebrationEvent[] = [
     mapsUrl: EVENT_CONFIG.venue.mapsUrl,
     description:
       "Sunlit turmeric blessings, marigold showers, dhol beats, and warm family joy.",
+    dressCode: "Marigold, Mustard & Ivory",
   },
   {
     id: "mehendi",
@@ -100,6 +113,7 @@ export const CELEBRATION_EVENTS: readonly CelebrationEvent[] = [
     mapsUrl: EVENT_CONFIG.venue.mapsUrl,
     description:
       "Fresh henna artistry, upbeat wedding songs, and dancing into the evening.",
+    dressCode: "Emerald, Mehendi & Gold",
   },
   {
     id: "dinner",
@@ -110,6 +124,7 @@ export const CELEBRATION_EVENTS: readonly CelebrationEvent[] = [
     mapsUrl: EVENT_CONFIG.venue.mapsUrl,
     description:
       "An evening feast beneath glowing lights with family and friends.",
+    dressCode: "Festive Indian Formals",
   },
 ] as const;
 

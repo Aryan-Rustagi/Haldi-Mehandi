@@ -9,6 +9,7 @@ import {
   MehendiMandala,
 } from "@/components/MandalaMotifs";
 import { SILK_EASE, eventCardVariants } from "@/lib/motion";
+import { CalendarButton } from "@/components/CalendarButton";
 
 interface CountdownValues {
   days: string;
@@ -131,6 +132,10 @@ export function CountdownSection({ prefersReducedMotion }: CountdownSectionProps
             ))}
           </div>
 
+          <div className="mt-6 flex w-full justify-center">
+            <CalendarButton />
+          </div>
+
           <div
             id="rsvp"
             className="mt-8 w-full scroll-mt-24 border-t border-gold/30 pt-7"
@@ -164,7 +169,7 @@ export function CountdownSection({ prefersReducedMotion }: CountdownSectionProps
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`RSVP on WhatsApp to ${contact.displayPhone}`}
-                      className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#ad7626] bg-[linear-gradient(135deg,#185641,#063427)] px-3 text-[11px] font-bold tracking-[0.12em] text-[#fff7df] uppercase shadow-[0_4px_12px_rgba(6,52,39,0.22)] transition-colors duration-300 hover:bg-[#1e684e] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                      className="gold-sheen-btn inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#ad7626] bg-[linear-gradient(135deg,#185641,#063427)] px-3 text-[11px] font-bold tracking-[0.12em] text-[#fff7df] uppercase shadow-[0_4px_12px_rgba(6,52,39,0.22)] transition-colors duration-300 hover:bg-[#1e684e] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                     >
                       WhatsApp
                     </a>

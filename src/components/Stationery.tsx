@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { getImageProps } from "next/image";
+import Image, { getImageProps } from "next/image";
 import { EVENT_CONFIG } from "@/constants/event";
 import { IndianLotusOrnament, MehendiMandala } from "./MandalaMotifs";
 import styles from "./Stationery.module.css";
@@ -49,7 +49,7 @@ export function Envelope({
       onFinish();
       return;
     }
-    const timerId = window.setTimeout(onFinish, 680);
+    const timerId = window.setTimeout(onFinish, 780);
     return () => window.clearTimeout(timerId);
   }, [phase, prefersReducedMotion, onFinish]);
 
@@ -161,6 +161,7 @@ export function Envelope({
             />
           </svg>
         </span>
+        <span className={styles.ribbon} aria-hidden="true" />
         <span className={styles.seal} aria-hidden="true">
           <span>{EVENT_CONFIG.bride.monogram}</span>
         </span>
@@ -183,6 +184,16 @@ export function Envelope({
 export function Farewell() {
   return (
     <footer className={styles.farewell}>
+      <Image
+        src="/images/farewell-courtyard.jpg"
+        alt=""
+        fill
+        loading="lazy"
+        sizes="100vw"
+        quality={75}
+        className={styles.farewellPhoto}
+      />
+      <div className={styles.farewellScrim} aria-hidden="true" />
       <div className={styles.frame} />
       <MehendiMandala className={styles.halo} />
       <div className={styles.message}>

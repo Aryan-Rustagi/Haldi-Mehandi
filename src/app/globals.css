@@ -221,6 +221,23 @@ html.lenis body {
   margin: auto;
 }
 
+.dress-tag {
+  position: relative;
+  z-index: 1;
+  margin-top: 1.05rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, #bd923f 55%, transparent);
+  background: rgba(255, 253, 247, 0.78);
+  padding: 0.36rem 0.9rem;
+  font: 700 0.65rem / 1.25 var(--font-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: currentColor;
+}
+
 .occasion-title {
   margin: 0.45rem 0 0.6rem;
   font: 600 clamp(2.75rem, 13.5vw, 4.25rem) / 0.98 var(--font-serif);
@@ -476,6 +493,109 @@ html.lenis body {
   header.fixed {
     background: linear-gradient(rgba(255, 253, 247, 0.94) 65%, transparent);
     padding: max(0.6rem, env(safe-area-inset-top)) 0.75rem 1.1rem;
+  }
+}
+
+/* Lightweight gold sheen & hero/card reveal animations */
+.gold-sheen-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.gold-sheen-btn::after {
+  content: "";
+  position: absolute;
+  inset: -40% auto -40% -65%;
+  width: 48%;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    rgba(255, 244, 200, 0.36) 50%,
+    transparent 80%
+  );
+  transform: translate3d(-120%, 0, 0);
+  pointer-events: none;
+}
+
+@keyframes gold-sheen-pass {
+  0%,
+  72% {
+    transform: translate3d(-120%, 0, 0);
+  }
+  100% {
+    transform: translate3d(380%, 0, 0);
+  }
+}
+
+@keyframes hero-arch-draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes editorial-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gold-sheen-btn::after {
+    animation: gold-sheen-pass 5.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+  #hero[data-revealed="false"] .hero-arch-stroke,
+  #hero[data-revealed="false"] .hero-arch-inner {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+  }
+  #hero[data-revealed="false"] .hero-stagger {
+    opacity: 0;
+  }
+  #hero[data-revealed="true"] .hero-arch-stroke {
+    stroke-dasharray: 100;
+    animation: hero-arch-draw 1.15s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  #hero[data-revealed="true"] .hero-arch-inner {
+    stroke-dasharray: 100;
+    animation: hero-arch-draw 1.15s 0.14s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  #hero[data-revealed="true"] .hero-stagger {
+    animation: editorial-rise 0.72s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  #hero[data-revealed="true"] .hero-stagger-1 { animation-delay: 0.06s; }
+  #hero[data-revealed="true"] .hero-stagger-2 { animation-delay: 0.18s; }
+  #hero[data-revealed="true"] .hero-stagger-3 { animation-delay: 0.3s; }
+  #hero[data-revealed="true"] .hero-stagger-4 { animation-delay: 0.42s; }
+
+  .arrived .chapter {
+    animation: editorial-rise 0.55s 0.04s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .arrived h3 {
+    animation: editorial-rise 0.55s 0.11s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .arrived .ceremony-time {
+    animation: editorial-rise 0.55s 0.17s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .arrived .ceremony-copy {
+    animation: editorial-rise 0.55s 0.23s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .arrived .dress-tag {
+    animation: editorial-rise 0.55s 0.29s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-sheen-btn::after {
+    display: none;
   }
 }
 

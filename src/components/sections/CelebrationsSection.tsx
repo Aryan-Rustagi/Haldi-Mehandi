@@ -56,6 +56,9 @@ export function CelebrationsSection({
               <p className="ceremony-copy">
                 {event.description}
               </p>
+              <p className="dress-tag">
+                <span>Attire &middot; {event.dressCode}</span>
+              </p>
             </motion.article>
           );
         })}

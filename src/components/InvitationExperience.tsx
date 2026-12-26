@@ -9,6 +9,7 @@ import { useLenisGsap } from "@/hooks/useLenisGsap";
 import { PalaceBackdrop } from "@/components/PalaceBackdrop";
 import { NavigationChrome } from "@/components/NavigationChrome";
 import { GoldHairlineDivider } from "@/components/GoldHairlineDivider";
+import { ScrollProgressThread } from "@/components/ScrollProgressThread";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { CelebrationsSection } from "@/components/sections/CelebrationsSection";
 import { CountdownSection } from "@/components/sections/CountdownSection";
@@ -100,9 +101,15 @@ export function InvitationExperience({ audioSrc }: InvitationExperienceProps) {
         />
       )}
 
+      <ScrollProgressThread
+        visible={phase === "open"}
+        prefersReducedMotion={prefersReducedMotion}
+      />
+
       <main className="relative z-10" inert={phase === "sealed"}>
         <HeroSection
           active={phase === "open" && !mobile}
+          revealed={phase === "open"}
           prefersReducedMotion={mobile || prefersReducedMotion}
           onExploreClick={() => scrollToSection("celebrations")}
         />
