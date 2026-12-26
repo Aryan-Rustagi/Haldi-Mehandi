@@ -7,7 +7,7 @@
   justify-content: center;
   min-height: 100svh;
   overflow: hidden;
-  padding: 2.5rem 1.25rem;
+  padding: 2.25rem 1.25rem;
   text-align: center;
   color: #f4d591;
   font-family: var(--font-serif);
@@ -19,6 +19,7 @@
   inset: 0;
   z-index: 50;
   min-height: 100dvh;
+  background: #0d3226;
   touch-action: pan-y pinch-zoom;
   transition:
     opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.24s,
@@ -29,6 +30,33 @@
   opacity: 0;
   transform: translateY(-20px);
   pointer-events: none;
+}
+
+.coverPicture {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.coverPhoto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.coverScrim {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 48%,
+    rgba(6, 28, 20, 0.24) 0%,
+    rgba(4, 18, 13, 0.54) 100%
+  );
 }
 
 .frame {
@@ -66,31 +94,35 @@
 }
 
 .intro h1, .message h2 {
-  font-size: clamp(2.25rem, 9.5vw, min(9.5svh, 5.5rem));
+  font-size: clamp(2.3rem, 9.5vw, min(9.5svh, 5.4rem));
   font-weight: 500;
-  color: #fff4d9;
-  line-height: 1.15;
-  letter-spacing: -0.035em;
+  color: #fff7e6;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-shadow: 0 2px 18px rgba(4, 18, 13, 0.55);
 }
 
 .intro em {
-  font-size: 0.76em;
-  color: #e9bf73;
+  font-size: 0.78em;
+  color: #ecc372;
 }
 
 .caption {
   font: 500 clamp(0.58rem, 2.35vw, 0.72rem) / 1.7 var(--font-sans);
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  margin: 0.7rem 0;
+  margin: 0.65rem 0;
+  color: #f3e0b5;
+  text-shadow: 0 1px 10px rgba(4, 18, 13, 0.65);
 }
 
 .envelopeButton {
   position: relative;
+  z-index: 1;
   display: block;
-  width: min(84vw, 44svh, 420px);
-  aspect-ratio: 1.56;
-  margin: clamp(1.4rem, 4svh, 3rem) auto clamp(1rem, 3svh, 2.2rem);
+  width: min(82vw, 42svh, 400px);
+  aspect-ratio: 1.54;
+  margin: clamp(1.2rem, 3.6svh, 2.6rem) auto clamp(0.95rem, 2.8svh, 2rem);
   border: 0;
   padding: 0;
   background: transparent;
@@ -101,16 +133,18 @@
 .envelopeButton:focus-visible {
   outline: 2px solid #ffe2a2;
   outline-offset: 8px;
-  border-radius: 8px;
+  border-radius: 6px;
 }
 
 .back {
   position: absolute;
   inset: 0;
-  border-radius: 6px;
-  border: 1px solid #d8ac64;
-  background: linear-gradient(155deg, #164736, #07281f 85%);
-  box-shadow: 0 24px 40px rgba(0, 0, 0, 0.42);
+  border-radius: 4px;
+  border: 1px solid rgba(199, 163, 98, 0.55);
+  background: linear-gradient(155deg, #ede0c4 0%, #dcc79c 100%);
+  box-shadow:
+    0 28px 50px rgba(2, 12, 8, 0.62),
+    0 8px 18px rgba(2, 12, 8, 0.4);
 }
 
 .peekCard {
@@ -119,9 +153,9 @@
   right: 6%;
   top: 10%;
   bottom: 10%;
-  border-radius: 4px;
-  border: 1px solid rgba(189, 146, 63, 0.55);
-  background: #fffdf7;
+  border-radius: 3px;
+  border: 1px solid rgba(166, 116, 14, 0.4);
+  background: linear-gradient(180deg, #fffdf8 0%, #f8eed9 100%);
   color: #1e1812;
   display: flex;
   flex-direction: column;
@@ -154,12 +188,13 @@
   position: absolute;
   inset: 0;
   z-index: 2;
-  border-radius: 6px;
-  border: 1px solid rgba(216, 172, 100, 0.85);
+  border-radius: 4px;
+  border: 1px solid rgba(190, 152, 88, 0.48);
   background:
-    linear-gradient(148deg, transparent 49.6%, rgba(226, 187, 114, 0.65) 50%, transparent 50.5%) left bottom / 50% 54% no-repeat,
-    linear-gradient(212deg, transparent 49.6%, rgba(226, 187, 114, 0.65) 50%, transparent 50.5%) right bottom / 50% 54% no-repeat,
-    linear-gradient(180deg, #164836 0%, #072920 100%);
+    linear-gradient(148deg, transparent 49.4%, rgba(168, 128, 66, 0.26) 49.9%, transparent 50.6%) left bottom / 50% 54% no-repeat,
+    linear-gradient(212deg, transparent 49.4%, rgba(168, 128, 66, 0.26) 49.9%, transparent 50.6%) right bottom / 50% 54% no-repeat,
+    linear-gradient(178deg, #fbf4e4 0%, #efe1c4 72%, #e6d3ad 100%);
+  box-shadow: inset 0 -1px 0 rgba(138, 102, 42, 0.22);
   clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
 }
 
@@ -188,16 +223,18 @@
 .seal {
   position: absolute;
   left: 50%;
-  top: 48%;
+  top: 49%;
   z-index: 4;
   width: 21%;
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
   display: grid;
   place-items: center;
-  border-radius: 50%;
-  background: radial-gradient(circle at 32% 28%, #d9523f, #8a1817 55%, #4a0708 100%);
-  box-shadow: inset 1px 2px 3px rgba(255, 198, 160, 0.45), 0 6px 12px rgba(0, 0, 0, 0.45);
+  border-radius: 48% 52% 46% 54% / 53% 47% 54% 46%;
+  background: radial-gradient(circle at 34% 28%, #be2d26 0%, #861413 56%, #4d0708 100%);
+  box-shadow:
+    inset 1px 2px 3px rgba(255, 200, 168, 0.35),
+    0 7px 14px rgba(10, 4, 4, 0.5);
   transition:
     transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
     opacity 0.26s ease-out;
@@ -213,23 +250,28 @@
 }
 
 .seal span {
-  width: 82%;
+  width: 78%;
   aspect-ratio: 1;
   display: grid;
   place-items: center;
-  border: 2px double #eab078;
+  border: 1.5px solid rgba(242, 198, 124, 0.65);
+  box-shadow:
+    inset 1px 2px 4px rgba(26, 0, 0, 0.55),
+    inset -1px -1px 2px rgba(255, 195, 160, 0.24);
   border-radius: 50%;
-  font-size: clamp(0.95rem, 3.6vw, 1.3rem);
+  font-size: clamp(0.9rem, 3.4vw, 1.25rem);
   font-style: italic;
   font-weight: 600;
   letter-spacing: -0.04em;
-  color: #ffe8c2;
+  color: #f6d594;
+  text-shadow: 0 1px 2px rgba(38, 2, 2, 0.75);
 }
 
 .hintButton p:last-child {
   font-size: 1.2rem;
-  color: #fff5dd;
+  color: #fff6e0;
   letter-spacing: 0.055em;
+  text-shadow: 0 2px 10px rgba(4, 18, 13, 0.65);
 }
 
 .petals {

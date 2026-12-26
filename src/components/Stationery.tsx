@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { getImageProps } from "next/image";
 import { EVENT_CONFIG } from "@/constants/event";
 import { IndianLotusOrnament, MehendiMandala } from "./MandalaMotifs";
 import styles from "./Stationery.module.css";
@@ -31,8 +32,8 @@ interface EnvelopeProps {
 }
 
 /**
- * Lightweight, mobile-friendly emerald envelope overlay.
- * Never wraps or clips `<main>` scrolling content and unmounts cleanly once open.
+ * Lightweight, mobile-friendly couture stationery envelope overlay backed by
+ * art-directed Gemini photography. Never wraps `<main>` and unmounts on open.
  */
 export function Envelope({
   phase,
@@ -55,6 +56,30 @@ export function Envelope({
   if (phase === "open") {
     return null;
   }
+
+  const {
+    props: { srcSet: desktopSrcSet },
+  } = getImageProps({
+    alt: "",
+    src: "/images/opening-cover.jpg",
+    width: 1344,
+    height: 756,
+    quality: 75,
+    sizes: "100vw",
+    priority: true,
+  });
+
+  const {
+    props: { srcSet: mobileSrcSet, ...mobileImgProps },
+  } = getImageProps({
+    alt: "",
+    src: "/images/opening-cover-mobile.jpg",
+    width: 756,
+    height: 1344,
+    quality: 75,
+    sizes: "100vw",
+    priority: true,
+  });
 
   return (
     <div
@@ -89,10 +114,16 @@ export function Envelope({
         }
       }}
     >
-      <div className={styles.frame} />
+      <picture className={styles.coverPicture}>
+        <source media="(min-width: 768px)" srcSet={desktopSrcSet} />
+        <source srcSet={mobileSrcSet} />
+        <img {...mobileImgProps} alt="" className={styles.coverPhoto} />
+      </picture>
+
+      <div className={styles.coverScrim} aria-hidden="true" />
 
       <div className={styles.intro}>
-        <IndianLotusOrnament className="mx-auto w-40" />
+        <IndianLotusOrnament className="mx-auto w-36 text-[#e4bf74] opacity-90" />
         <p className={styles.caption}>An invitation from {EVENT_CONFIG.familyLine}</p>
         <h1>
           Haldi <em>&amp;</em> Mehendi
@@ -115,16 +146,18 @@ export function Envelope({
         <span className={styles.flap} aria-hidden="true">
           <svg viewBox="0 0 400 150" preserveAspectRatio="none">
             <defs>
-              <linearGradient id="envelope-silk" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#1e5e49" />
-                <stop offset="100%" stopColor="#083427" />
+              <linearGradient id="envelope-cotton" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#fdf8ec" />
+                <stop offset="65%" stopColor="#f1e4c9" />
+                <stop offset="100%" stopColor="#e3d0a7" />
               </linearGradient>
             </defs>
             <path
               d="M2 2 H398 L212 138 Q200 147 188 138 Z"
-              fill="url(#envelope-silk)"
-              stroke="#dfb971"
-              strokeWidth="2"
+              fill="url(#envelope-cotton)"
+              stroke="#c29c59"
+              strokeOpacity="0.62"
+              strokeWidth="1.5"
             />
           </svg>
         </span>
